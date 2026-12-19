@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Düşünceyi Geliştirme Yolları - 6. Sınıf Türkçe Oyunu</title>
+    <style>
+        /* =========================================================
+           GENEL SIFIRLAMA VE TEMEL TİPOGRAFİ (CDN / DIŞ BAĞIMLILIK YOK)
+           ========================================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            min-height: 100%;
+            width: 100%;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        /* Canlı, Modern ve Yumuşak Hareketli İndigo - Mor - Okyanus Mavisi - Turkuaz Gradyan */
+        body {
+            background: linear-gradient(-45deg, #312e81, #5b21b6, #0284c7, #0d9488);
+            background-size: 400% 400%;
+            animation: gradientBG 16s ease infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Ana Kapsayıcı */
+        .app-container {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* =========================================================
+           CAM EFEKTLİ KARTLAR (GLASSMORPHISM - KREM-LAVANTA TONLARI)
+           ========================================================= */
+        .glass-card {
+            background: rgba(250, 248, 255, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            border-radius: 28px;
+            box-shadow: 0 22px 45px -15px rgba(15, 23, 42, 0.42);
+            padding: 28px;
+        }
+
+        .glass-subcard {
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(203, 213, 225, 0.75);
+            border-radius: 20px;
+        }
+
+        /* Giriş / Pop-in Animasyonu */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .animate-pop-in {
+            animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+
+        /* =========================================================
+           1. GİRİŞ EKRANI STİLLERİ
+           ========================================================= */
+        .start-screen {
+            text-align: center;
+            padding: 36px 28px;
+        }
+
+        .hero-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 88px;
+            height: 88px;
+            border-radius: 26px;
+            background: linear-gradient(135deg, #4f46e5, #0d9488);
+            color: #ffffff;
+            font-size: 46px;
+            box-shadow: 0 14px 28px -8px rgba(79, 70, 229, 0.45);
+            margin-bottom: 18px;
+        }
+
+        .hero-title {
+            font-size: 2.3rem;
+            font-weight: 900;
+            color: #1e293b;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .class-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #eef2ff, #fae8ff);
+            border: 2px solid #c7d2fe;
+            color: #3730a3;
+            font-weight: 800;
+            font-size: 1.15rem;
+            padding: 8px 22px;
+            border-radius: 999px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.14);
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            max-width: 680px;
+            margin: 0 auto 30px auto;
+        }
+
+        .topic-pill {
+            padding: 12px 14px;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 5px 12px -4px rgba(15, 23, 42, 0.25);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .primary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 18px 42px;
+            border: none;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #10b981, #0d9488, #0284c7);
+            color: #ffffff;
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 0.01em;
+            cursor: pointer;
+            box-shadow: 0 7px 0 #0f766e, 0 16px 28px -8px rgba(13, 148, 136, 0.5);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.06);
+            box-shadow: 0 10px 0 #0f766e, 0 20px 32px -8px rgba(13, 148, 136, 0.55);
+        }
+
+        .primary-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #0f766e;
+        }
+
+        /* =========================================================
+           2. OYUN EKRANI STİLLERİ
+           ========================================================= */
+        .game-screen {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .top-bar {
+            padding: 16px 20px;
+            border-radius: 22px;
+        }
+
+        .top-bar-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .stat-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-pill {
+            padding: 7px 14px;
+            border-radius: 14px;
+            font-weight: 900;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pill-indigo { background: #e0e7ff; color: #3730a3; }
+        .pill-green  { background: #d1fae5; color: #065f46; }
+        .pill-amber  { background: #fef3c7; color: #92400e; }
+
+        .icon-btn {
+            padding: 7px 13px;
+            border-radius: 14px;
+            border: 1px solid #cbd5e1;
+            background: #f1f5f9;
+            color: #1e293b;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: background 0.15s ease, transform 0.15s ease;
+        }
+
+        .icon-btn:hover {
+            background: #e2e8f0;
+            transform: translateY(-1px);
+        }
+
+        .finish-btn {
+            background: #fee2e2;
+            border-color: #fca5a5;
+            color: #991b1b;
+        }
+
+        .finish-btn:hover {
+            background: #fecaca;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 1.67%;
+            background: linear-gradient(90deg, #4f46e5, #9333ea, #14b8a6);
+            border-radius: 999px;
+            transition: width 0.45s ease;
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #4338ca;
+            margin-bottom: 14px;
+        }
+
+        .pulse-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #4f46e5;
+            animation: pulseDot 1.6s infinite;
+        }
+
+        .paragraph-box {
+            padding: 24px 26px;
+            border-left: 8px solid #4f46e5;
+            margin-bottom: 24px;
+            box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.05);
+        }
+
+        .paragraph-text {
+            font-size: 1.32rem;
+            font-weight: 700;
+            line-height: 1.65;
+            color: #1e293b;
+        }
+
+        /* 6 CANLI GRADYANLI VE 3D GÖLGELİ CEVAP BUTONU */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .option-btn {
+            width: 100%;
+            min-height: 76px;
+            padding: 16px 14px;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 900;
+            line-height: 1.3;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 6px 0 rgba(15, 23, 42, 0.24), 0 12px 20px -6px rgba(15, 23, 42, 0.3);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease, box-shadow 0.2s ease, opacity 0.25s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-4px) scale(1.02);
+            filter: brightness(1.08);
+            box-shadow: 0 10px 0 rgba(15, 23, 42, 0.24), 0 16px 26px -8px rgba(15, 23, 42, 0.38);
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: translateY(2px) scale(0.98);
+            box-shadow: 0 3px 0 rgba(15, 23, 42, 0.25);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-icon {
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        /* Her Başlığa Özel İstenen Canlı Gradyanlar */
+        .btn-tanimlama     { background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 55%, #38bdf8 100%); }
+        .btn-orneklendirme { background: linear-gradient(135deg, #ea580c 0%, #f59e0b 60%, #fbbf24 100%); }
+        .btn-karsilastirma { background: linear-gradient(135deg, #7e22ce 0%, #a855f7 55%, #e879f9 100%); }
+        .btn-tanik         { background: linear-gradient(135deg, #0f766e 0%, #14b8a6 55%, #10b981 100%); }
+        .btn-sayisal       { background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #2563eb 100%); }
+        .btn-benzetme      { background: linear-gradient(135deg, #be123c 0%, #f43f5e 55%, #fb7185 100%); }
+
+        /* Doğru / Yanlış / Soluk Durumları */
+        .option-correct {
+            background: linear-gradient(135deg, #10b981, #059669) !important;
+            border-color: #a7f3d0 !important;
+            box-shadow: 0 6px 0 #065f46, 0 0 24px rgba(16, 185, 129, 0.72) !important;
+            transform: scale(1.03);
+            opacity: 1 !important;
+        }
+
+        .option-wrong {
+            background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+            border-color: #fecaca !important;
+            box-shadow: 0 6px 0 #991b1b, 0 0 22px rgba(239, 68, 68, 0.65) !important;
+            animation: shake 0.4s ease-in-out;
+            opacity: 1 !important;
+        }
+
+        .option-dimmed {
+            opacity: 0.42;
+            filter: grayscale(35%);
+            transform: scale(0.97);
+        }
+
+        /* Geri Bildirim & Pedagojik Açıklama Kutusu */
+        .feedback-box {
+            margin-top: 22px;
+            border-radius: 20px;
+            padding: 18px 20px;
+            border: 2px solid transparent;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .feedback-correct {
+            background: #ecfdf5;
+            border-color: #34d399;
+            color: #064e3b;
+        }
+
+        .feedback-wrong {
+            background: #fef2f2;
+            border-color: #f87171;
+            color: #7f1d1d;
+        }
+
+        .feedback-content {
+            flex: 1 1 320px;
+        }
+
+        .feedback-title {
+            font-size: 1.15rem;
+            font-weight: 900;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feedback-desc {
+            font-size: 0.98rem;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .next-btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #3730a3;
+            transition: transform 0.15s ease, filter 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        .next-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #3730a3;
+        }
+
+        /* =========================================================
+           3. SONUÇ KARNESİ STİLLERİ
+           ========================================================= */
+        .result-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .result-emoji {
+            font-size: 4rem;
+            margin-bottom: 8px;
+        }
+
+        .result-title {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+
+        .result-subtitle {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #4338ca;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 26px;
+        }
+
+        .summary-card {
+            padding: 16px 12px;
+            text-align: center;
+            border-bottom: 5px solid #cbd5e1;
+        }
+
+        .summary-num {
+            font-size: 2rem;
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .summary-label {
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: #475569;
+            margin-top: 4px;
+        }
+
+        .border-green  { border-bottom-color: #10b981; }
+        .border-red    { border-bottom-color: #ef4444; }
+        .border-indigo { border-bottom-color: #4f46e5; }
+        .border-amber  { border-bottom-color: #f59e0b; }
+
+        .text-green  { color: #059669; }
+        .text-red    { color: #dc2626; }
+        .text-indigo { color: #4338ca; }
+        .text-amber  { color: #d97706; }
+
+        .breakdown-title {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: #1e293b;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .cat-result-card {
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .cat-result-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            font-weight: 900;
+            font-size: 0.92rem;
+            color: #1e293b;
+        }
+
+        .cat-pct-badge {
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 900;
+        }
+
+        .cat-stats-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
+
+        .mini-bar-track {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .mini-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.5s ease;
+        }
+
+        /* Konfeti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        /* =========================================================
+           RESPONSIVE (TABLET & TELEFON)
+           ========================================================= */
+        @media (max-width: 820px) {
+            .options-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .breakdown-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .badge-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 560px) {
+            body {
+                padding: 10px;
+            }
+            .glass-card {
+                padding: 18px;
+                border-radius: 22px;
+            }
+            .hero-title {
+                font-size: 1.7rem;
+            }
+            .paragraph-box {
+                padding: 16px 18px;
+            }
+            .paragraph-text {
+                font-size: 1.08rem;
+            }
+            .options-grid {
+                grid-template-columns: 1fr;
+                gap: 11px;
+            }
+            .option-btn {
+                min-height: 60px;
+                padding: 13px 14px;
+                font-size: 0.98rem;
+            }
+            .breakdown-grid {
+                grid-template-columns: 1fr;
+            }
+            .next-btn, .primary-btn {
+                width: 100%;
+            }
+            .primary-btn {
+                padding: 16px 24px;
+                font-size: 1.12rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Konfeti Efekti Canvas'ı -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <main class="app-container">
+
+        <!-- 1. GİRİŞ EKRANI -->
+        <section id="start-screen" class="glass-card start-screen animate-pop-in">
+            <div class="hero-icon" aria-hidden="true">📚</div>
+            <h1 class="hero-title">Düşünceyi Geliştirme Yolları</h1>
+            <div class="class-badge">6-I Sınıfı ❤️</div>
+            <p class="hero-subtitle">
+                6. Sınıf Türkçe İnteraktif Bilgi Yarışması • <span style="color:#e11d48;">6-I Sınıfı ❤️</span>
+            </p>
+
+            <div class="badge-grid">
+                <div class="topic-pill btn-tanimlama">📘 Tanımlama</div>
+                <div class="topic-pill btn-orneklendirme">💡 Örneklendirme</div>
+                <div class="topic-pill btn-karsilastirma">⚖️ Karşılaştırma</div>
+                <div class="topic-pill btn-tanik">💬 Tanık Gösterme</div>
+                <div class="topic-pill btn-sayisal">📊 Sayısal Veriler</div>
+                <div class="topic-pill btn-benzetme">✨ Benzetme</div>
+            </div>
+
+            <button id="start-btn" class="primary-btn" type="button">
+                <span>🚀</span>
+                <span>Oyuna Başla</span>
+            </button>
+        </section>
+
+        <!-- 2. OYUN EKRANI -->
+        <section id="game-screen" class="game-screen hidden">
+            <!-- Üst Bilgi Çubuğu -->
+            <div class="glass-card top-bar">
+                <div class="top-bar-row">
+                    <div class="stat-pill pill-indigo">
+                        <span>Soru</span>
+                        <span id="current-q-num">1</span>
+                        <span>/</span>
+                        <span id="total-q-num">60</span>
+                    </div>
+
+                    <div class="stat-group">
+                        <div class="stat-pill pill-green" title="Doğru Sayısı">
+                            <span>✅</span>
+                            <span id="score-display">0</span>
+                        </div>
+                        <div class="stat-pill pill-amber" title="Üst Üste Doğru">
+                            <span>🔥</span>
+                            <span id="streak-display">0</span>
+                        </div>
+                        <button id="mute-btn" class="icon-btn" type="button" title="Sesi Aç / Kapat">🔊</button>
+                        <button id="finish-btn" class="icon-btn finish-btn" type="button" title="Oyunu Bitir ve Karneyi Gör">🏁 Bitir</button>
+                    </div>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progress-bar" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Soru Kartı -->
+            <div class="glass-card animate-pop-in">
+                <div class="question-header">
+                    <span class="pulse-dot"></span>
+                    <span>Bu paragrafta hangi düşünceyi geliştirme yolu kullanılmıştır?</span>
+                </div>
+
+                <div class="glass-subcard paragraph-box">
+                    <p id="question-text" class="paragraph-text"></p>
+                </div>
+
+                <!-- 6 Seçenek Butonu -->
+                <div id="options-grid" class="options-grid"></div>
+
+                <!-- Geri Bildirim & Pedagojik Açıklama Kutusu -->
+                <div id="feedback-box" class="feedback-box hidden animate-pop-in">
+                    <div class="feedback-content">
+                        <h3 id="feedback-title" class="feedback-title"></h3>
+                        <p id="feedback-explanation" class="feedback-desc"></p>
+                    </div>
+                    <button id="next-btn" class="next-btn" type="button">
+                        <span>Sonraki Soru</span>
+                        <span>➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SONUÇ KARNESİ -->
+        <section id="result-screen" class="glass-card hidden animate-pop-in">
+            <div class="result-header">
+                <div id="result-emoji" class="result-emoji">🏆</div>
+                <h2 class="result-title">Başarı Karnen Hazır!</h2>
+                <p id="result-subtitle" class="result-subtitle">Harika bir çalışma çıkardın!</p>
+            </div>
+
+            <div class="summary-grid">
+                <div class="glass-subcard summary-card border-green">
+                    <div id="final-correct" class="summary-num text-green">0</div>
+                    <div class="summary-label">Doğru Sayısı</div>
+                </div>
+                <div class="glass-subcard summary-card border-red">
+                    <div id="final-wrong" class="summary-num text-red">0</div>
+                    <div class="summary-label">Yanlış Sayısı</div>
+                </div>
+                <div class="glass-subcard summary-card border-indigo">
+                    <div id="final-percent" class="summary-num text-indigo">%0</div>
+                    <div class="summary-label">Başarı Yüzdesi</div>
+                </div>
+                <div class="glass-subcard summary-card border-amber">
+                    <div id="final-streak" class="summary-num text-amber">0</div>
+                    <div class="summary-label">En Yüksek Seri</div>
+                </div>
+            </div>
+
+            <h3 class="breakdown-title">
+                <span>📋</span>
+                <span>Konulara Göre Performans Analizi</span>
+            </h3>
+            <div id="category-breakdown" class="breakdown-grid"></div>
+
+            <div style="text-align: center;">
+                <button id="restart-btn" class="primary-btn" type="button">
+                    <span>🔄</span>
+                    <span>Tekrar Oyna</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // ============================================================
+            // 1. KATEGORİLER VE 60 ÖZGÜN PARAGRAF (HER BAŞLIKTAN 10 ADET)
+            // ============================================================
+            var CATEGORIES = [
+                { name: "Tanımlama", icon: "📘", colorClass: "btn-tanimlama" },
+                { name: "Örneklendirme", icon: "💡", colorClass: "btn-orneklendirme" },
+                { name: "Karşılaştırma", icon: "⚖️", colorClass: "btn-karsilastirma" },
+                { name: "Tanık Gösterme", icon: "💬", colorClass: "btn-tanik" },
+                { name: "Sayısal Verilerden Yararlanma", icon: "📊", colorClass: "btn-sayisal" },
+                { name: "Benzetme", icon: "✨", colorClass: "btn-benzetme" }
+            ];
+
+            var ALL_QUESTIONS = [
+                // --- TANIMLAMA (10) ---
+                { text: "Fabl, kahramanları genellikle hayvanlar ve bitkiler olan, sonunda ders verme amacı güden manzum veya mensur öykülerdir.", answer: "Tanımlama", explanation: "'Fabl nedir?' sorusuna net bir cevap verildiği için tanımlama yapılmıştır." },
+                { text: "Gözlem, bir olayı, nesneyi veya canlıyı doğal ortamında dikkatle inceleyip not alma yöntemidir.", answer: "Tanımlama", explanation: "'Gözlem nedir?' sorusu cevaplandığından tanımlama kullanılmıştır." },
+                { text: "Ana fikir, yazarın okuyucuya asıl iletmek istediği, metnin yazılış amacını oluşturan temel düşüncedir.", answer: "Tanımlama", explanation: "'Ana fikir nedir?' sorusunun cevabı verildiği için tanımlama vardır." },
+                { text: "İletişim, duygu, düşünce veya bilgilerin akla gelebilecek her türlü yolla başkalarına aktarılmasıdır.", answer: "Tanımlama", explanation: "Kavramın ne olduğu ('İletişim nedir?') açıklandığından tanımlama yapılmıştır." },
+                { text: "Öyküleyici anlatım, bir olayın yer, zaman ve kişi unsurlarına bağlı olarak okuyucunun gözünde canlandırıldığı anlatım biçimidir.", answer: "Tanımlama", explanation: "Öyküleyici anlatımın tanımı yapılmıştır." },
+                { text: "Sözlük, bir dilin bütün veya belli bir çağda kullanılmış kelimelerini alfabe sırasına göre tanımlayan eserdir.", answer: "Tanımlama", explanation: "'Sözlük nedir?' sorusuna yanıt verilmiştir." },
+                { text: "Empati, bir insanın kendisini karşısındaki kişinin yerine koyarak onun duygularını ve düşüncelerini doğru olarak anlamasıdır.", answer: "Tanımlama", explanation: "Empati kavramının anlamı açıkça tanımlanmıştır." },
+                { text: "Biyografi, tanınmış bir kişinin hayatını, eserlerini ve başarılarını başkasının ağzından anlatan yazı türüdür.", answer: "Tanımlama", explanation: "'Biyografi nedir?' sorusuna cevap verildiği için tanımlama yapılmıştır." },
+                { text: "Deprem, yer kabuğundaki kırılmalar nedeniyle oluşan titreşimlerin yeryüzünü sarsması olayıdır.", answer: "Tanımlama", explanation: "Depremin ne olduğu bilimsel olarak tanımlanmıştır." },
+                { text: "Atasözleri, atalarımızın uzun deneme ve gözlemlere dayanarak söyledikleri, halka mal olmuş öğüt verici sözlerdir.", answer: "Tanımlama", explanation: "'Atasözleri nedir?' sorusunun cevabı verildiğinden tanımlama vardır." },
+
+                // --- ÖRNEKLENDİRME (10) ---
+                { text: "Türk edebiyatında çocuklara yönelik pek çok güzel eser verilmiştir. Küçük Prens, Şeker Portakalı ve Pal Sokağı Çocukları bu türün en sevilen kitaplarındandır.", answer: "Örneklendirme", explanation: "Çocuk kitapları düşüncesini somutlaştırmak için kitap adları örnek verilmiştir." },
+                { text: "Kış aylarında bağışıklığımızı güçlendirmek için C vitamini yönünden zengin besinler tüketmeliyiz. Portakal, mandalina, kivi ve brokoli bunlardan birkaçıdır.", answer: "Örneklendirme", explanation: "C vitamini zengin besinlere somut örnekler (portakal, mandalina, kivi, brokoli) sayılmıştır." },
+                { text: "Türkiye'nin doğal güzellikleri turistlerin ilgisini çeker. Pamukkale Travertenleri, Kapadokya Peri Bacaları ve Uzungöl her yıl binlerce ziyaretçi ağırlar.", answer: "Örneklendirme", explanation: "Doğal güzellikler fikri yer adları sayılarak örneklendirilmiştir." },
+                { text: "Yenilenebilir enerji kaynakları çevreyi kirletmez. Güneş, rüzgâr, jeotermal ve dalga enerjisi bu temiz kaynaklara girer.", answer: "Örneklendirme", explanation: "Yenilenebilir enerji kaynaklarına örnekler sıralanmıştır." },
+                { text: "Günümüzde iletişim araçları çok çeşitlenmiştir. Akıllı telefonlar, e-posta, görüntülü konferans uygulamaları ve sosyal medya bunların başında gelir.", answer: "Örneklendirme", explanation: "İletişim araçlarının çeşitliliği somut örneklerle desteklenmiştir." },
+                { text: "Bazı hayvanlar kış uykusuna yatarak soğuktan korunur. Ayılar, kirpiler, yarasalar ve bazı kurbağa türleri bu canlılardandır.", answer: "Örneklendirme", explanation: "Kış uykusuna yatan hayvanlara örnekler verilmiştir." },
+                { text: "Başarılı sporcularımız ülkemizi dünyada gururla temsil ediyor. Mete Gazoz, Busenaz Sürmeneli ve Filenin Sultanları bu başarıların en güzel temsilcileridir.", answer: "Örneklendirme", explanation: "Başarılı sporcular düşüncesi isimler sayılarak örneklendirilmiştir." },
+                { text: "Geri dönüştürülebilen atıkları ayrı kutularda toplamalıyız. Kâğıt, cam şişe, plastik ambalaj ve metal kutular yeniden ekonomiye kazandırılabilir.", answer: "Örneklendirme", explanation: "Geri dönüştürülen atık türleri tek tek örneklendirilmiştir." },
+                { text: "Müzik aletleri çalınış şekillerine göre gruplara ayrılır. Bağlama, gitar ve keman telli çalgılar arasında yer alır.", answer: "Örneklendirme", explanation: "Telli çalgılara bağlama, gitar ve keman örnek gösterilmiştir." },
+                { text: "Dünya tarihine yön veren önemli icatlar yaşamımızı kolaylaştırmıştır. Matbaa, pusula, elektrik ampulü ve telefon bunlardan sadece birkaçıdır.", answer: "Örneklendirme", explanation: "Önemli icatlar somut örneklerle anlatılmıştır." },
+
+                // --- KARŞILAŞTIRMA (10) ---
+                { text: "Roman, hikâyeye göre daha uzun bir yazı türüdür. Hikâyede tek bir olay anlatılırken romanda birden fazla olay iç içe işlenir.", answer: "Karşılaştırma", explanation: "Roman ile hikâye uzunluk ve olay sayısı bakımından kıyaslanmıştır." },
+                { text: "Yaz mevsimi kış mevsimine oranla çok daha sıcak geçer; gündüzler ise kışa göre oldukça uzundur.", answer: "Karşılaştırma", explanation: "Yaz ve kış mevsimleri sıcaklık ve gündüz süresi açısından karşılaştırılmıştır." },
+                { text: "Kırsal kesimde yaşam şehir yaşamından daha sakin ve doğayla iç içedir. Şehirlerde ise ulaşım ve eğitim olanakları daha gelişmiştir.", answer: "Karşılaştırma", explanation: "Kırsal kesim ile şehir yaşamının farklı yönleri kıyaslanmıştır." },
+                { text: "Sınıfın en düzenli ve en çok kitap okuyan öğrencisi Zeynep'tir.", answer: "Karşılaştırma", explanation: "'En' sözcüğü kullanılarak Zeynep sınıfın diğer öğrencileriyle karşılaştırılmıştır." },
+                { text: "Sesli okuma, sessiz okumaya göre daha fazla zaman alır ancak kelimelerin doğru telaffuzunu geliştirmede daha etkilidir.", answer: "Karşılaştırma", explanation: "Sesli okuma ve sessiz okuma süre ve etki bakımından kıyaslanmıştır." },
+                { text: "Çita, karada yaşayan diğer tüm memelilerden daha hızlı koşar.", answer: "Karşılaştırma", explanation: "Çitanın hızı diğer memelilerle karşılaştırılmıştır." },
+                { text: "Eskiden mektuplar haftalar sürerken günümüzde mesajlar saniyeler içinde karşı tarafa ulaşıyor.", answer: "Karşılaştırma", explanation: "Eski ve yeni iletişim hızı karşılaştırılmıştır." },
+                { text: "Güneş, Dünya'dan katbekat büyük bir yıldızdır ve ışığını kendi üretir.", answer: "Karşılaştırma", explanation: "Güneş ve Dünya büyüklük açısından kıyaslanmıştır." },
+                { text: "Toplu taşıma kullanmak, özel araç kullanmaktan hem daha ekonomiktir hem de havayı daha az kirletir.", answer: "Karşılaştırma", explanation: "Toplu taşıma ile özel araç ekonomi ve çevre etkisi yönünden karşılaştırılmıştır." },
+                { text: "Tiyatro, sinemadan farklı olarak seyirciyle oyuncuların aynı anda, canlı olarak buluştuğu bir sanattır.", answer: "Karşılaştırma", explanation: "Tiyatro ve sinema canlılık özelliği bakımından karşılaştırılmıştır." },
+
+                // --- TANIK GÖSTERME (10) ---
+                { text: "Eğitim, bir milletin geleceğini şekillendiren en önemli güçtür. Mustafa Kemal Atatürk, 'Eğitimdir ki bir milleti ya özgür, bağımsız, şanlı, yüksek bir topluluk hâlinde yaşatır ya da esaret ve sefalete terk eder.' sözüyle bu gerçeği vurgulamıştır.", answer: "Tanık Gösterme", explanation: "Düşünceyi desteklemek için Atatürk'ün sözü doğrudan aktarılmıştır." },
+                { text: "Kitaplar bizim en sadık dostlarımızdır. Ünlü düşünür Montaigne bu konuda şöyle der: 'İyi bir kitap, gerçek bir hazinedir.'", answer: "Tanık Gösterme", explanation: "Montaigne'in adı ve sözü kanıt olarak kullanılmıştır." },
+                { text: "Başarıya ulaşmak için asla pes etmemeliyiz. Thomas Edison'un dediği gibi: 'Başarısız olmadım, sadece işe yaramayan on bin yol buldum.'", answer: "Tanık Gösterme", explanation: "Yazar görüşünü Edison'un sözüyle güçlendirmiştir." },
+                { text: "Dilimizi korumak hepimizin görevidir. Yahya Kemal Beyatlı, 'Türkçem benim ses bayrağımdır.' diyerek dil sevgisinin önemini dile getirmiştir.", answer: "Tanık Gösterme", explanation: "Yahya Kemal'in sözü doğrudan alıntılanarak tanık gösterilmiştir." },
+                { text: "Zamanı verimli kullanmak çok değerlidir. Benjamin Franklin'in 'Vakit nakittir.' sözü zamanın kıymetini en kısa şekilde anlatır.", answer: "Tanık Gösterme", explanation: "Benjamin Franklin'in sözü düşünceyi kanıtlamak için verilmiştir." },
+                { text: "İnsanın kendisini tanıması bilgeliktir. Sokrates'in 'Kendini bil.' öğüdü yüzyıllardır önemini korumaktadır.", answer: "Tanık Gösterme", explanation: "Sokrates'in sözü tanık olarak gösterilmiştir." },
+                { text: "Hayatta daima iyimser olmalıyız. Mevlana'nın 'Her şey üstüne gelip seni dayanamayacağın bir noktaya getirdiğinde sakın vazgeçme.' sözü bize umut verir.", answer: "Tanık Gösterme", explanation: "Mevlana'nın adı ve sözü doğrudan aktarılmıştır." },
+                { text: "Bilim ve sanat bir kuşun iki kanadı gibidir. Albert Einstein, 'Hayal gücü bilgiden daha önemlidir.' diyerek yaratıcılığın değerini ifade etmiştir.", answer: "Tanık Gösterme", explanation: "Einstein'ın sözü görüşü desteklemek için kullanılmıştır." },
+                { text: "Dostluk zor zamanlarda belli olur. Şeyh Sadi Şirazi, 'Dost, dostun eyerlenmiş atıdır.' diyerek gerçek dostluğu özetlemiştir.", answer: "Tanık Gösterme", explanation: "Şeyh Sadi Şirazi'nin sözü doğrudan alıntılanmıştır." },
+                { text: "Kitap okumak ufkumuzu genişletir. René Descartes, 'İyi kitaplar okumak, geçmiş yüzyılların en seçkin insanlarıyla sohbet etmek gibidir.' demiştir.", answer: "Tanık Gösterme", explanation: "Descartes'ın sözü tanık gösterme olarak kullanılmıştır." },
+
+                // --- SAYISAL VERİLERDEN YARARLANMA (10) ---
+                { text: "Dünya yüzeyinin yaklaşık %71'i sularla kaplıdır. Ancak bu suların yalnızca %2,5'i tatlı su kaynaklarından oluşur.", answer: "Sayısal Verilerden Yararlanma", explanation: "Bilgiyi inandırıcı kılmak için %71 ve %2,5 gibi yüzdelik sayısal veriler kullanılmıştır." },
+                { text: "Okulumuzdaki 450 öğrencinin katıldığı ankette öğrencilerin %68'i spor yapmaktan, %32'si ise resim çizmekten hoşlandığını belirtti.", answer: "Sayısal Verilerden Yararlanma", explanation: "Anket sonuçları rakam ve yüzdelerle ifade edilmiştir." },
+                { text: "Türkiye'nin en yüksek dağı olan Ağrı Dağı, deniz seviyesinden tam 5137 metre yüksekliğe sahiptir.", answer: "Sayısal Verilerden Yararlanma", explanation: "5137 metre gibi ölçülebilir sayısal veri verilmiştir." },
+                { text: "İnsan beyni vücut ağırlığının sadece %2'sini oluşturmasına rağmen günlük enerjimizin yaklaşık %20'sini tüketir.", answer: "Sayısal Verilerden Yararlanma", explanation: "%2 ve %20 oranları sayısal veri olarak kullanılmıştır." },
+                { text: "Güneş ışınları Dünya'ya yaklaşık 8 dakika 20 saniyede ulaşır; çünkü ışık saniyede 300.000 kilometre yol alır.", answer: "Sayısal Verilerden Yararlanma", explanation: "Zaman ve hız değerleri sayısal olarak belirtilmiştir." },
+                { text: "2025 yılında yapılan araştırmaya göre kütüphanemizi ziyaret eden öğrenci sayısı bir önceki yıla göre %40 artarak 1260'a ulaştı.", answer: "Sayısal Verilerden Yararlanma", explanation: "%40 artış ve 1260 kişi gibi istatistiksel veriler kullanılmıştır." },
+                { text: "Sağlıklı bir yetişkinin kalbi dakikada ortalama 60 ile 100 kez atar.", answer: "Sayısal Verilerden Yararlanma", explanation: "60 ile 100 arası sayısal bir veri verilmiştir." },
+                { text: "Bir ton atık kâğıdın geri dönüştürülmesiyle tam 17 yetişkin ağacın kesilmesi önlenmiş olur.", answer: "Sayısal Verilerden Yararlanma", explanation: "17 ağaç gibi somut bir sayısal veri kullanılmıştır." },
+                { text: "Türkiye'nin en büyük gölü olan Van Gölü'nün yüzölçümü 3713 kilometrekaredir.", answer: "Sayısal Verilerden Yararlanma", explanation: "3713 kilometrekare ölçümü sayısal veridir." },
+                { text: "Dünya kendi ekseni etrafındaki bir tam dönüşünü 24 saatte, Güneş etrafındaki dönüşünü ise 365 gün 6 saatte tamamlar.", answer: "Sayısal Verilerden Yararlanma", explanation: "24 saat, 365 gün 6 saat gibi sayısal bilgiler yer almaktadır." },
+
+                // --- BENZETME (10) ---
+                { text: "Sabahın ilk ışıklarıyla birlikte deniz, dev bir mavi ayna gibi parlıyordu.", answer: "Benzetme", explanation: "Deniz, parlaklık ve görünüm yönünden 'mavi ayna'ya benzetilmiştir." },
+                { text: "Küçük çocuk, annesini görünce ok gibi yerinden fırlayıp ona sarıldı.", answer: "Benzetme", explanation: "Çocuğun hızlı hareketi 'ok'a benzetilmiştir." },
+                { text: "Kış gecesi yağan kar, bütün şehri bembeyaz bir gelinlik gibi örtmüştü.", answer: "Benzetme", explanation: "Kar örtüsü 'bembeyaz bir gelinlik'e benzetilmiştir." },
+                { text: "Dedemin kalbi pamuk gibi yumuşaktı, kimseyi kırmaktan hoşlanmazdı.", answer: "Benzetme", explanation: "Dedenin kalbi yumuşaklık yönünden 'pamuk'a benzetilmiştir." },
+                { text: "Gökyüzündeki yıldızlar, karanlık kadife kumaşa serpilmiş elmas taneleri gibi ışıldıyordu.", answer: "Benzetme", explanation: "Yıldızlar 'elmas taneleri'ne, gökyüzü 'kadife kumaş'a benzetilmiştir." },
+                { text: "Yarışma başlamadan önce heyecanı fırtına gibi büyüyordu.", answer: "Benzetme", explanation: "Heyecan duygusu gücü bakımından 'fırtına'ya benzetilmiştir." },
+                { text: "Yeni aldığı spor araba, yolda süzülen gümüş bir kuğu gibiydi.", answer: "Benzetme", explanation: "Araba zarafetiyle 'gümüş bir kuğu'ya benzetilmiştir." },
+                { text: "Öğretmenin tatlı sesi, sınıftaki gerginliği bahar rüzgârı gibi alıp götürdü.", answer: "Benzetme", explanation: "Öğretmenin sesi ferahlatıcı etkisiyle 'bahar rüzgârı'na benzetilmiştir." },
+                { text: "Köyün kenarındaki dere, dağların arasından kıvrılan gümüş bir kurdele gibi akıyordu.", answer: "Benzetme", explanation: "Dere görünümü itibarıyla 'gümüş bir kurdele'ye benzetilmiştir." },
+                { text: "Sınavı başarıyla geçen öğrenciler, kafesinden kurtulmuş kuşlar gibi sevinçle bahçeye koştu.", answer: "Benzetme", explanation: "Öğrenciler özgürlük ve sevinç yönünden 'kuşlar'a benzetilmiştir." }
+            ];
+
+            // ============================================================
+            // 2. DOM ELEMANLARI VE OYUN DURUMU
+            // ============================================================
+            var startScreen = document.getElementById("start-screen");
+            var gameScreen = document.getElementById("game-screen");
+            var resultScreen = document.getElementById("result-screen");
+
+            var startBtn = document.getElementById("start-btn");
+            var restartBtn = document.getElementById("restart-btn");
+            var nextBtn = document.getElementById("next-btn");
+            var muteBtn = document.getElementById("mute-btn");
+            var finishBtn = document.getElementById("finish-btn");
+
+            var currentQNumEl = document.getElementById("current-q-num");
+            var totalQNumEl = document.getElementById("total-q-num");
+            var scoreDisplayEl = document.getElementById("score-display");
+            var streakDisplayEl = document.getElementById("streak-display");
+            var progressBarEl = document.getElementById("progress-bar");
+
+            var questionTextEl = document.getElementById("question-text");
+            var optionsGridEl = document.getElementById("options-grid");
+            var feedbackBoxEl = document.getElementById("feedback-box");
+            var feedbackTitleEl = document.getElementById("feedback-title");
+            var feedbackExplanationEl = document.getElementById("feedback-explanation");
+
+            var confettiCanvas = document.getElementById("confetti-canvas");
+            var confettiCtx = confettiCanvas.getContext("2d");
+
+            var audioCtx = null;
+            var isMuted = false;
+
+            var questions = [];
+            var currentIndex = 0;
+            var score = 0;
+            var wrongCount = 0;
+            var currentStreak = 0;
+            var maxStreak = 0;
+            var isAnswered = false;
+            var categoryStats = {};
+
+            var confettiPieces = [];
+            var confettiAnimId = null;
+
+            function ensureAudioContext() {
+                initAudio();
+            }
+
+            // ============================================================
+            // 3. WEB AUDIO API (KRİSTAL ZİL FANFARI & UYARI SESİ)
+            // ============================================================
+            function initAudio() {
+                try {
+                    if (!audioCtx) {
+                        var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                        if (AudioContextClass) {
+                            audioCtx = new AudioContextClass();
+                        }
+                    }
+                    if (audioCtx && audioCtx.state === "suspended") {
+                        audioCtx.resume();
+                    }
+                } catch (e) {
+                    console.warn("Ses motoru başlatılamadı:", e);
+                }
+            }
+
+            function playApplauseSound() {
+                if (isMuted) return;
+                try {
+                    initAudio();
+                    if (!audioCtx) return;
+
+                    var now = audioCtx.currentTime;
+                    // Yükselen Do Majör (C5 - E5 - G5 - C6) kristal zil fanfarı
+                    var notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach(function (freq, idx) {
+                        var startTime = now + idx * 0.09;
+
+                        // Yumuşak temel ton (sine)
+                        var osc1 = audioCtx.createOscillator();
+                        var gain1 = audioCtx.createGain();
+                        osc1.type = "sine";
+                        osc1.frequency.setValueAtTime(freq, startTime);
+                        gain1.gain.setValueAtTime(0.0001, startTime);
+                        gain1.gain.exponentialRampToValueAtTime(0.22, startTime + 0.02);
+                        gain1.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.55);
+                        osc1.connect(gain1);
+                        gain1.connect(audioCtx.destination);
+                        osc1.start(startTime);
+                        osc1.stop(startTime + 0.58);
+
+                        // Parlak harmonik katman (triangle)
+                        var osc2 = audioCtx.createOscillator();
+                        var gain2 = audioCtx.createGain();
+                        osc2.type = "triangle";
+                        osc2.frequency.setValueAtTime(freq * 2, startTime);
+                        gain2.gain.setValueAtTime(0.0001, startTime);
+                        gain2.gain.exponentialRampToValueAtTime(0.07, startTime + 0.015);
+                        gain2.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.35);
+                        osc2.connect(gain2);
+                        gain2.connect(audioCtx.destination);
+                        osc2.start(startTime);
+                        osc2.stop(startTime + 0.38);
+                    });
+                } catch (e) {
+                    console.warn("Doğru cevap sesi çalınamadı:", e);
+                }
+            }
+
+            function playWrongSound() {
+                if (isMuted) return;
+                try {
+                    initAudio();
+                    if (!audioCtx) return;
+
+                    var now = audioCtx.currentTime;
+                    var freqs = [220, 175];
+                    freqs.forEach(function (freq, idx) {
+                        var startTime = now + idx * 0.14;
+                        var osc = audioCtx.createOscillator();
+                        var gain = audioCtx.createGain();
+                        osc.type = "sawtooth";
+                        osc.frequency.setValueAtTime(freq, startTime);
+                        osc.frequency.linearRampToValueAtTime(freq - 28, startTime + 0.18);
+
+                        gain.gain.setValueAtTime(0.0001, startTime);
+                        gain.gain.exponentialRampToValueAtTime(0.16, startTime + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.22);
+
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(startTime);
+                        osc.stop(startTime + 0.24);
+                    });
+                } catch (e) {
+                    console.warn("Yanlış cevap sesi çalınamadı:", e);
+                }
+            }
+
+            // ============================================================
+            // 4. KONFETİ EFEKTİ
+            // ============================================================
+            function resizeConfettiCanvas() {
+                confettiCanvas.width = window.innerWidth;
+                confettiCanvas.height = window.innerHeight;
+            }
+            window.addEventListener("resize", resizeConfettiCanvas);
+            resizeConfettiCanvas();
+
+            function launchConfetti() {
+                var colors = ["#10b981", "#f59e0b", "#6366f1", "#ec4899", "#06b6d4", "#facc15", "#ffffff"];
+                for (var i = 0; i < 75; i++) {
+                    confettiPieces.push({
+                        x: window.innerWidth * 0.5 + (Math.random() - 0.5) * 240,
+                        y: window.innerHeight * 0.32,
+                        vx: (Math.random() - 0.5) * 15,
+                        vy: -Math.random() * 14 - 4,
+                        size: Math.random() * 9 + 5,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        rot: Math.random() * 360,
+                        rotSpeed: (Math.random() - 0.5) * 12,
+                        gravity: 0.34
+                    });
+                }
+                if (!confettiAnimId) {
+                    animateConfetti();
+                }
+            }
+
+            function animateConfetti() {
+                confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+                for (var i = confettiPieces.length - 1; i >= 0; i--) {
+                    var p = confettiPieces[i];
+                    p.vy += p.gravity;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.rot += p.rotSpeed;
+
+                    confettiCtx.save();
+                    confettiCtx.translate(p.x, p.y);
+                    confettiCtx.rotate((p.rot * Math.PI) / 180);
+                    confettiCtx.fillStyle = p.color;
+                    confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                    confettiCtx.restore();
+
+                    if (p.y > confettiCanvas.height + 30) {
+                        confettiPieces.splice(i, 1);
+                    }
+                }
+
+                if (confettiPieces.length > 0) {
+                    confettiAnimId = window.requestAnimationFrame(animateConfetti);
+                } else {
+                    confettiAnimId = null;
+                    confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                }
+            }
+
+            // ============================================================
+            // 5. OYUN AKIŞI
+            // ============================================================
+            function shuffleArray(arr) {
+                var copy = arr.slice();
+                for (var i = copy.length - 1; i > 0; i--) {
+                    var j = Math.floor(Math.random() * (i + 1));
+                    var temp = copy[i];
+                    copy[i] = copy[j];
+                    copy[j] = temp;
+                }
+                return copy;
+            }
+
+            function resetStats() {
+                categoryStats = {};
+                for (var i = 0; i < CATEGORIES.length; i++) {
+                    var c = CATEGORIES[i];
+                    categoryStats[c.name] = { correct: 0, wrong: 0, icon: c.icon };
+                }
+            }
+
+            function startGame() {
+                ensureAudioContext();
+                questions = shuffleArray(ALL_QUESTIONS);
+                currentIndex = 0;
+                score = 0;
+                wrongCount = 0;
+                currentStreak = 0;
+                maxStreak = 0;
+                isAnswered = false;
+                resetStats();
+
+                startScreen.classList.add("hidden");
+                resultScreen.classList.add("hidden");
+                gameScreen.classList.remove("hidden");
+
+                totalQNumEl.textContent = String(questions.length);
+                renderQuestion();
+            }
+
+            function updateTopBar() {
+                currentQNumEl.textContent = String(currentIndex + 1);
+                scoreDisplayEl.textContent = String(score);
+                streakDisplayEl.textContent = String(currentStreak);
+                var pct = ((currentIndex + 1) / questions.length) * 100;
+                progressBarEl.style.width = pct.toFixed(2) + "%";
+            }
+
+            function renderQuestion() {
+                isAnswered = false;
+                feedbackBoxEl.classList.add("hidden");
+                feedbackBoxEl.classList.remove("feedback-correct", "feedback-wrong");
+
+                var q = questions[currentIndex];
+                questionTextEl.textContent = q.text;
+                updateTopBar();
+
+                optionsGridEl.innerHTML = "";
+                for (var i = 0; i < CATEGORIES.length; i++) {
+                    (function (cat) {
+                        var btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = "option-btn " + cat.colorClass;
+                        btn.setAttribute("data-category", cat.name);
+                        btn.innerHTML = "<span class=\"option-icon\">" + cat.icon + "</span><span>" + cat.name + "</span>";
+                        btn.addEventListener("click", function () {
+                            handleAnswer(cat.name, btn);
+                        });
+                        optionsGridEl.appendChild(btn);
+                    })(CATEGORIES[i]);
+                }
+
+                if (currentIndex === questions.length - 1) {
+                    nextBtn.innerHTML = "<span>Karneni Gör</span><span>🏆</span>";
+                } else {
+                    nextBtn.innerHTML = "<span>Sonraki Soru</span><span>➡️</span>";
+                }
+            }
+
+            function handleAnswer(selectedName, selectedBtn) {
+                if (isAnswered) return;
+                isAnswered = true;
+                ensureAudioContext();
+
+                var q = questions[currentIndex];
+                var isCorrect = selectedName === q.answer;
+                var allButtons = optionsGridEl.querySelectorAll("button");
+
+                for (var i = 0; i < allButtons.length; i++) {
+                    var b = allButtons[i];
+                    b.disabled = true;
+                    var bCat = b.getAttribute("data-category");
+                    if (bCat === q.answer) {
+                        b.classList.add("option-correct");
+                    } else if (b === selectedBtn && !isCorrect) {
+                        b.classList.add("option-wrong");
+                    } else {
+                        b.classList.add("option-dimmed");
+                    }
+                }
+
+                if (isCorrect) {
+                    score++;
+                    currentStreak++;
+                    if (currentStreak > maxStreak) {
+                        maxStreak = currentStreak;
+                    }
+                    categoryStats[q.answer].correct++;
+
+                    playApplauseSound();
+                    launchConfetti();
+
+                    feedbackBoxEl.className = "feedback-box feedback-correct animate-pop-in";
+                    feedbackTitleEl.innerHTML = "<span>🎉</span><span>Harika! Doğru Cevap: " + q.answer + "</span>";
+                    feedbackExplanationEl.textContent = q.explanation;
+                } else {
+                    wrongCount++;
+                    currentStreak = 0;
+                    categoryStats[q.answer].wrong++;
+
+                    playWrongSound();
+
+                    feedbackBoxEl.className = "feedback-box feedback-wrong animate-pop-in";
+                    feedbackTitleEl.innerHTML = "<span>❌</span><span>Üzgünüz! Doğru Cevap: " + q.answer + "</span>";
+                    feedbackExplanationEl.textContent = "Açıklama: " + q.explanation;
+                }
+
+                scoreDisplayEl.textContent = String(score);
+                streakDisplayEl.textContent = String(currentStreak);
+                feedbackBoxEl.classList.remove("hidden");
+            }
+
+            function goToNextQuestion() {
+                if (currentIndex < questions.length - 1) {
+                    currentIndex++;
+                    renderQuestion();
+                } else {
+                    showResults();
+                }
+            }
+
+            function showResults() {
+                gameScreen.classList.add("hidden");
+                resultScreen.classList.remove("hidden");
+
+                var answeredTotal = score + wrongCount;
+                var percent = answeredTotal > 0 ? Math.round((score / answeredTotal) * 100) : 0;
+
+                document.getElementById("final-correct").textContent = String(score);
+                document.getElementById("final-wrong").textContent = String(wrongCount);
+                document.getElementById("final-percent").textContent = "%" + percent;
+                document.getElementById("final-streak").textContent = String(maxStreak);
+
+                var resultEmoji = document.getElementById("result-emoji");
+                var resultSubtitle = document.getElementById("result-subtitle");
+
+                if (answeredTotal === 0) {
+                    resultEmoji.textContent = "📝";
+                    resultSubtitle.textContent = "Henüz soru yanıtlamadın. Hazır olduğunda tekrar dene!";
+                } else if (percent >= 85) {
+                    resultEmoji.textContent = "🏆";
+                    resultSubtitle.textContent = "Mükemmel bir performans! 6-I Sınıfı gurur duyuyor!";
+                    launchConfetti();
+                    playApplauseSound();
+                } else if (percent >= 65) {
+                    resultEmoji.textContent = "🌟";
+                    resultSubtitle.textContent = "Çok iyi iş çıkardın! Biraz daha pratikle zirveye ulaşabilirsin.";
+                } else {
+                    resultEmoji.textContent = "💪";
+                    resultSubtitle.textContent = "Güzel bir başlangıç! Açıklamaları inceleyip tekrar denersen çok daha iyi olacak.";
+                }
+
+                var breakdownEl = document.getElementById("category-breakdown");
+                breakdownEl.innerHTML = "";
+
+                for (var i = 0; i < CATEGORIES.length; i++) {
+                    var cat = CATEGORIES[i];
+                    var stat = categoryStats[cat.name];
+                    var totalCat = stat.correct + stat.wrong;
+                    var catPct = totalCat > 0 ? Math.round((stat.correct / totalCat) * 100) : 0;
+
+                    var badgeBg = catPct >= 70 ? "#d1fae5" : "#fef3c7";
+                    var badgeColor = catPct >= 70 ? "#065f46" : "#92400e";
+                    var barColor = catPct >= 70 ? "#10b981" : "#f59e0b";
+
+                    var card = document.createElement("div");
+                    card.className = "glass-subcard cat-result-card";
+                    card.innerHTML =
+                        "<div class=\"cat-result-top\">" +
+                            "<span>" + cat.icon + " " + cat.name + "</span>" +
+                            "<span class=\"cat-pct-badge\" style=\"background:" + badgeBg + ";color:" + badgeColor + ";\">%" + catPct + "</span>" +
+                        "</div>" +
+                        "<div class=\"cat-stats-row\">" +
+                            "<span class=\"text-green\">✅ " + stat.correct + " Doğru</span>" +
+                            "<span class=\"text-red\">❌ " + stat.wrong + " Yanlış</span>" +
+                        "</div>" +
+                        "<div class=\"mini-bar-track\">" +
+                            "<div class=\"mini-bar-fill\" style=\"width:" + catPct + "%;background:" + barColor + ";\"></div>" +
+                        "</div>";
+                    breakdownEl.appendChild(card);
+                }
+            }
+
+            // Olay Dinleyicileri
+            startBtn.addEventListener("click", startGame);
+            restartBtn.addEventListener("click", startGame);
+            nextBtn.addEventListener("click", goToNextQuestion);
+            finishBtn.addEventListener("click", showResults);
+
+            muteBtn.addEventListener("click", function () {
+                isMuted = !isMuted;
+                muteBtn.textContent = isMuted ? "🔇" : "🔊";
+                muteBtn.title = isMuted ? "Sesi Aç" : "Sesi Kapat";
+            });
+        })();
+    </script>
+</body>
+</html>
